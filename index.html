@@ -38,6 +38,7 @@
             <li><a href="#projects">作品</a></li>
             <li><a href="#skills">技能</a></li>
             <li><a href="#experience">經歷</a></li>
+            <li><a href="#random-dog">隨機狗狗</a></li>
           </ul>
         </nav>
 
@@ -59,7 +60,7 @@
           <div class="hero-inner reveal">
             <p class="badge">Front-end · UI/UX</p>
             <h1 class="hero-title">
-             Bowen 用程式與設計，<br />
+              Bowen 用程式與設計，<br />
               把想法變成可觸及的體驗。
             </h1>
             <p class="hero-slogan">
@@ -306,6 +307,42 @@
         </div>
       </section>
 
+      <section id="random-dog" class="section section-dog">
+        <div class="container">
+          <header class="section-header section-header--center reveal">
+            <p class="section-label">Fun</p>
+            <h2>隨機狗狗</h2>
+            <p class="section-lead">
+              透過 Dog CEO API 即時取得一張隨機狗狗照片，練習 fetch 與圖片載入狀態。
+            </p>
+          </header>
+          <div class="dog-card reveal">
+            <div class="dog-image-wrap is-loading" id="dog-image-wrap">
+              <div class="dog-loading" id="dog-loading" aria-live="polite">
+                <span class="dog-loading__spinner" aria-hidden="true"></span>
+                <span>載入中…</span>
+              </div>
+              <img
+                class="dog-image"
+                id="dog-image"
+                alt="隨機狗狗照片"
+                hidden
+              />
+              <p class="dog-error" id="dog-error" hidden>
+                無法載入圖片，請稍後再試。
+              </p>
+            </div>
+            <button
+              type="button"
+              class="btn btn--primary"
+              id="dog-refresh-btn"
+            >
+              換一張
+            </button>
+          </div>
+        </div>
+      </section>
+
       <section class="cta-banner section" aria-label="行動呼籲">
         <div class="container cta-banner__inner reveal">
           <div class="cta-banner__copy">
@@ -340,6 +377,7 @@
             <li><a href="#projects">作品</a></li>
             <li><a href="#skills">技能</a></li>
             <li><a href="#experience">經歷</a></li>
+            <li><a href="#random-dog">隨機狗狗</a></li>
           </ul>
         </nav>
 

@@ -149,6 +149,75 @@
     }
   }
 
+  function initRandomDog() {
+    const API_URL = "https://dog.ceo/api/breeds/image/random";
+    const wrap = document.getElementById("dog-image-wrap");
+    const loading = document.getElementById("dog-loading");
+    const img = document.getElementById("dog-image");
+    const errorEl = document.getElementById("dog-error");
+    const refreshBtn = document.getElementById("dog-refresh-btn");
+
+    if (!wrap || !loading || !img || !errorEl || !refreshBtn) return;
+
+    let isLoading = false;
+
+    function setLoading(state) {
+      isLoading = state;
+      wrap.classList.toggle("is-loading", state);
+      loading.hidden = !state;
+      refreshBtn.disabled = state;
+    }
+
+    function showError() {
+      errorEl.hidden = false;
+      img.hidden = true;
+      setLoading(false);
+    }
+
+    function hideError() {
+      errorEl.hidden = true;
+    }
+
+    function preloadImage(url) {
+      return new Promise(function (resolve, reject) {
+        const temp = new Image();
+        temp.onload = function () {
+          resolve();
+        };
+        temp.onerror = function () {
+          reject(new Error("image load failed"));
+        };
+        temp.src = url;
+      });
+    }
+
+    async function loadDog() {
+      if (isLoading) return;
+      hideError();
+      setLoading(true);
+      img.hidden = true;
+
+      try {
+        const res = await fetch(API_URL);
+        if (!res.ok) throw new Error("fetch failed");
+        const data = await res.json();
+        if (data.status !== "success" || !data.message) {
+          throw new Error("invalid response");
+        }
+
+        await preloadImage(data.message);
+        img.src = data.message;
+        img.hidden = false;
+        setLoading(false);
+      } catch {
+        showError();
+      }
+    }
+
+    refreshBtn.addEventListener("click", loadDog);
+    loadDog();
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initTheme();
     if (themeToggle) {
@@ -158,5 +227,6 @@
     initSmoothScroll();
     initReveal();
     initYear();
+    initRandomDog();
   });
 })();
